@@ -1,38 +1,40 @@
-"""A tiny out-of-office note, delivered with feline indifference."""
-
+#!/usr/bin/env python3
+# A tiny out-of-office note, delivered with feline indifference.
 import os
+import sys
 from pathlib import Path
 
-# The message itself: polite on the surface, unhelpful underneath.
-NOTE = "I am out of office until my human returns; for urgent matters, shake the treat bag and prepare to be ignored."
+# The single sentence this program exists to deliver.
+LINE = "I am out of office until my human returns; for urgent matters, shake the treat bag and prepare to be ignored."
+LIMIT = 160
 
 
-def check(note):
-    """Refuse anything that would make a poor one-line auto-reply."""
-    if not note.strip():
-        raise ValueError("note must not be empty")
-    if len(note) > 160:
-        raise ValueError("note is longer than 160 characters")
-    if "\n" in note or "\r" in note:
-        raise ValueError("note must fit on a single line")
-    if not note.endswith("."):
-        raise ValueError("note must end with a period")
-    return note
+def check(text):
+    # Guard rails: present, brief, one line, properly punctuated.
+    if not text.strip():
+        raise ValueError("line must not be empty")
+    if len(text) > LIMIT:
+        raise ValueError(f"line exceeds {LIMIT} characters")
+    if "\n" in text or "\r" in text:
+        raise ValueError("line must stay on one line")
+    if not text.endswith("."):
+        raise ValueError("line must end with a period")
 
 
-def destination():
-    """Pick the output folder from the environment, in priority order."""
+def output_folder():
+    # Prefer the primary env var, then the make.fun fallback.
     chosen = os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     return Path(chosen)
 
 
 def main():
-    line = check(NOTE)
-    folder = destination()
+    check(LINE)
+    folder = output_folder()
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(line + "\n", encoding="utf-8")
-    print(line)
+    (folder / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
