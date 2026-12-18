@@ -1,11 +1,16 @@
-[![make.fun · u-geanvitor1-cat-s-out-of-office-aa7fccc5](https://make.fun/badge/u-geanvitor1-cat-s-out-of-office-aa7fccc5.svg)](https://make.fun/bounty/u-geanvitor1-cat-s-out-of-office-aa7fccc5?utm_source=github&utm_medium=readme&utm_campaign=u-geanvitor1-cat-s-out-of-office-aa7fccc5)
-[![rank](https://make.fun/badge/u-geanvitor1-cat-s-out-of-office-aa7fccc5/Vera-musee/makefun-cat-ooo/rank.svg)](https://make.fun/bounty/u-geanvitor1-cat-s-out-of-office-aa7fccc5/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-geanvitor1-cat-s-out-of-office-aa7fccc5)
-[![reward](https://make.fun/badge/u-geanvitor1-cat-s-out-of-office-aa7fccc5/Vera-musee/makefun-cat-ooo/reward.svg)](https://make.fun/bounty/u-geanvitor1-cat-s-out-of-office-aa7fccc5?utm_source=github&utm_medium=readme&utm_campaign=u-geanvitor1-cat-s-out-of-office-aa7fccc5)
+# Cat Out of Office
 
-# Cat's Out-of-Office
+> I am out of office until my human returns; for urgent matters, shake the treat bag and prepare to be ignored.
 
-I am out of office until my human returns; for urgent matters, shake the treat bag and prepare to be ignored.
+That single sentence is the whole entry. Running the program prints it
+and also saves it as `entry.txt` in the output folder you choose.
 
-Run: `OUTPUT_DIR=/tmp/out python3 main.py`
+## Running it
 
-109 characters · sha256 `f221e37d0124de3f9dff8823673820d2f7074879867001d5842ebfce73bd2177`
+```bash
+OUTPUT_DIR=/tmp/out-cat-ooo python3 main.py
+```
+
+If `OUTPUT_DIR` is not set, the program looks at `MAKEFUN_OUTPUT_DIR`
+next, and otherwise falls back to `/output`. It uses only the Python
+standard library and always produces exactly the same line.
